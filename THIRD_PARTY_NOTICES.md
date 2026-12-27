@@ -260,6 +260,22 @@ The following credits group source headers by module. A private declaration name
 
 </details>
 
+### Additional Mathlib sources identified from public declarations
+
+These examples supplement the modules identified by private names above. Each link points to the source at the Mathlib revision used for Board15. The table gives one exported declaration per module and preserves the corresponding header credits. Other dependencies may also contribute declarations.
+
+| Mathlib source | Declaration in Board15 | Copyright notice | Authors |
+| --- | --- | --- | --- |
+| [`Mathlib.Data.Finset.Prod`](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Finset/Prod.lean) | `Finset.mem_product` | Copyright (c) 2017 Microsoft Corporation. All rights reserved. | Johannes Hölzl, Mario Carneiro, Oliver Nash |
+| [`Mathlib.Data.Finset.Card`](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Finset/Card.lean) | `Finset.card` | Copyright (c) 2015 Microsoft Corporation. All rights reserved. | Leonardo de Moura, Jeremy Avigad |
+| [`Mathlib.Data.Finset.Attach`](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Finset/Attach.lean) | `Finset.attach` | Copyright (c) 2015 Microsoft Corporation. All rights reserved. | Leonardo de Moura, Jeremy Avigad, Minchao Wu, Mario Carneiro |
+| [`Mathlib.Data.Finset.Erase`](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Finset/Erase.lean) | `Finset.erase` | Copyright (c) 2015 Microsoft Corporation. All rights reserved. | Leonardo de Moura, Jeremy Avigad, Minchao Wu, Mario Carneiro |
+| [`Mathlib.Data.Fintype.Defs`](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Fintype/Defs.lean) | `Finset.univ` | Copyright (c) 2017 Mario Carneiro. All rights reserved. | Mario Carneiro |
+| [`Mathlib.Data.Fintype.Card`](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Fintype/Card.lean) | `Fintype.card` | Copyright (c) 2017 Mario Carneiro. All rights reserved. | Mario Carneiro |
+| [`Mathlib.Data.Fintype.Prod`](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Fintype/Prod.lean) | `instFintypeProd` | Copyright (c) 2017 Mario Carneiro. All rights reserved. | Mario Carneiro |
+
+Released under Apache 2.0 license as described in the file LICENSE.
+
 ### Apache License, Version 2.0
 
 The appendix is part of the standard license text. Its sample notice is a template.

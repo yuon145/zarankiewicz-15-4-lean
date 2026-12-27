@@ -56,7 +56,7 @@ The first two Exact15 Nanoda attempts ended with signal 9, with no established c
 
 ## Audit archive
 
-The companion asset `zarankiewicz-15-4-audit-v5.zip` preserves the complete v4 tree. It is optional for anyone reproducing the result. Within that archive, look for the following records.
+The audit archive is optional. If using `zarankiewicz-15-4-audit-v5-with-notices-r3.zip`, open it first to find the [third-party notices](../THIRD_PARTY_NOTICES.md), a checksum file and the original `zarankiewicz-15-4-audit-v5.zip`. This inner ZIP preserves the complete v4 tree. The paths below refer to the inner ZIP.
 
 | Record | Path inside the audit folder |
 | --- | --- |

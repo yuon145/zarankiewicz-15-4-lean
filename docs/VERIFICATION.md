@@ -15,7 +15,9 @@ Start in the repository root on Linux. Use Python 3.11 or newer with the standar
 | `python3 -B verify.py fast` | Witness, C++ coverage check, control tests and Python completion check for maximum degree 12 or 13 | A C++20 compiler named `c++` and an executable temporary directory |
 | `python3 -B verify.py replay` | Inspection followed by full Lean kernel replay of Board15 | Lean 4.36.0 with `leanchecker` on PATH |
 
-Only the last command performs kernel replay. It can be quiet for several hours. A successful run ends with `PASS Board15 replay with Leanchecker.` Check the exit status. A terminated process gives no positive verdict.
+For a cross-check of the witness and finite searches, use `python3 -B verify.py fast`. The standalone witness script relies on Python assertions. If running it separately, leave `PYTHONOPTIMIZE` unset and omit `-O` and `-OO`. The top-level script rejects optimized Python runs.
+
+Only the last command performs kernel replay. Before running it, confirm that the `leanchecker` on PATH comes from Lean 4.36.0. The script checks for the executable and does not verify its version. It can be quiet for several hours. A successful run ends with `PASS Board15 replay with Leanchecker.` Check the exit status. A terminated process gives no positive verdict.
 
 [verify.py](../verify.py) checks the pinned [manifest](../lean/SHA256SUMS) and verifies the export before installing it in the local checkout. Repeating the command reuses a matching export. If another file occupies that path, the script stops. Preserve that file and try a clean checkout. The manifest covers the `lean/` payload, including both compressed and restored forms. It excludes the entry script, the manifest itself and presentation files. File hashes identify a copy. Kernel replay checks the mathematical proof it contains.
 
@@ -42,7 +44,7 @@ cmp prefix/Exact15.ndjson work/Exact15.ndjson && echo "Exact15 files are identic
 
 ## Check the Leaps in Bounds formulation
 
-Use the `work/olean` directory produced by the preceding build. The first command requires Lake and a new `board-check` path. It obtains the pinned Mathlib dependencies over the network unless you use a matching local cache. With a cache, append `--mathlib-cache /path/to/cache` to each of the first three commands. The cache directory must contain `.lake/build/lib/lean` and `.lake/packages/*/.lake/build/lib/lean`.
+Use the `work/olean` directory produced by the preceding build. The first command requires Lake and a new `board-check` path. It obtains the pinned Mathlib dependencies over the network unless you use a matching local cache. With a cache, append `--mathlib-cache /path/to/cache` to each of the first three commands. Use a trusted cache matching the [pinned Mathlib revision](../THIRD_PARTY_NOTICES.md). The scripts do not authenticate a supplied cache’s revision. The cache directory must contain `.lake/build/lib/lean` and `.lake/packages/*/.lake/build/lib/lean`.
 
 ```sh
 python3 -B official/check_bridge.py . work/olean board-check --propagate
@@ -79,4 +81,4 @@ The following links identify the earlier results and exact upstream snapshot use
 - [Moshe Barak, Two exact Zarankiewicz numbers](https://doi.org/10.5281/zenodo.25423323) and the [14 × 14 proof](https://github.com/daniel-munro/leaps-in-bounds/tree/fc842d169def986ba9802315521ddcd3bfbd10c3/formal/LeapsInBounds/Proofs/Z14129)
 - [Statement module](https://github.com/daniel-munro/leaps-in-bounds/blob/fc842d169def986ba9802315521ddcd3bfbd10c3/formal/LeapsInBounds/Statements/Zarankiewicz.lean) and [upstream checking functions](https://github.com/daniel-munro/leaps-in-bounds/blob/fc842d169def986ba9802315521ddcd3bfbd10c3/scripts/check_lean.lean)
 
-The upstream revision is `fc842d169def986ba9802315521ddcd3bfbd10c3`. Its attribution and MIT notices are retained in [ORIGIN.txt](../lean/ext14/ORIGIN.txt), [ext14/LICENSE](../lean/ext14/LICENSE) and [official/LICENSE](../lean/official/LICENSE). [Std14.lean](../lean/src/Std14.lean) derives from that work. This distribution does not specify a separate license for the project's new material.
+The upstream revision is `fc842d169def986ba9802315521ddcd3bfbd10c3`. Its attribution and MIT notices are retained in [ORIGIN.txt](../lean/ext14/ORIGIN.txt), [ext14/LICENSE](../lean/ext14/LICENSE) and [official/LICENSE](../lean/official/LICENSE). [Std14.lean](../lean/src/Std14.lean) derives from that work. See [research credits and third-party notices](../THIRD_PARTY_NOTICES.md) for the upstream licenses and module attributions. This distribution does not specify a separate license for the project's new material.

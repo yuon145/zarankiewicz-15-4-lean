@@ -39,7 +39,7 @@ A line is a row or a column. Its degree is its sum. All degrees are at least eig
 | 1. Minimum 8 | Choose a row of degree eight. Encode the zeros below its eight ones and rule out completions by the seven other columns. | [Review75.exclude_small_given](../lean/src/JobsDone.lean) |
 | 2. Minimum at least 9, maximum 10 | Cover the admissible 14 × 10 projections by a [list of 50](../lean/src/All50.lean). Exclude each extension to the five remaining columns. | [EightB.exclude_ten](../lean/src/Phase8B.lean) |
 | 3. Maximum 11 | The four columns missed by a degree-eleven row have total degree at least 42. Applying this in both orientations forces one row both inside and outside the same set of nine rows. | [Nine.exclude_eleven](../lean/src/Phase9.lean) · [Contradiction](../lean/src/NineCorner.lean) |
-| 4. Maximum 12 or 13 | Find an orientation and a row with eleven ones above a block of weight at least 94. Show that none of the 1,583 terminal blocks can extend. | [PairTen.heavy](../lean/src/HeavyPivot.lean) · [Ten.exclude_middle](../lean/src/Phase10.lean) |
+| 4. Maximum 12 or 13 | Choose an orientation, a row and eleven of its occupied columns so that the other fourteen rows contain at least 94 ones in those columns. Show that none of the 1,583 terminal blocks can extend. | [PairTen.heavy](../lean/src/HeavyPivot.lean) · [Ten.exclude_middle](../lean/src/Phase10.lean) |
 | 5. Maximum 14 or 15 | Remove a maximum row and a [suitable column](../lean/src/HMatrix.lean). The 14 × 14 remainder has at least 118 ones and satisfies intersection constraints that exclude every such remainder. | [High.exclude_fourteen](../lean/src/Phase9High.lean) |
 
 ## How to audit the finite search

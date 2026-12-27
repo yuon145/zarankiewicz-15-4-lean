@@ -61,4 +61,4 @@ cmp proof/Board15.ndjson board-check/Board15.ndjson && echo "Board15 files are i
 
 배포본을 검사하는 `python3 -B verify_export.py inspect`는 시작할 때 지정된 전체 해시와 일치하는지 자동으로 확인한다. 해시나 파일 비교만으로는 증명을 재검사할 수 없다.
 
-이 소스 묶음은 직접 재현을 위한 폴더 구조다. 공식 저장소의 `LeapsInBounds.Proofs` 아래에 맞게 모든 모듈 경로를 변경하는 작업과 온라인 제출은 하지 않았다.
+이 소스 묶음은 직접 재현을 위한 폴더 구조다. 2026년 12월 26일의 대조 검사는 로컬에서 수행했다. 당시에는 공식 저장소의 `LeapsInBounds.Proofs` 구조에 맞춰 모든 모듈 경로를 변경하거나 온라인으로 제출하지 않았다.

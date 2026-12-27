@@ -2,7 +2,7 @@
 
 [한국어](README.ko.md) · [Proof outline](docs/PROOF.md) · [Reproduce the proof](docs/VERIFICATION.md) · [Recorded checks](docs/RESULTS.md)
 
-**Every 15 × 15 binary matrix with at least 146 ones has four distinct rows and four distinct columns whose 16 intersections are all ones.** The rows and columns can be anywhere in the matrix. The [construction by pinetail-a](lean/ten/zarankiewicz-15-4-lower-145.yml) attains 145 without such a submatrix.
+**Every 15 × 15 binary matrix with at least 146 ones has four distinct rows and four distinct columns whose 16 intersections are all ones.** The rows and columns can be anywhere in the matrix. The [matrix submitted by pinetail-a](lean/ten/zarankiewicz-15-4-lower-145.yml) attains 145 without such a submatrix. The certificate credits the Antigravity AI agent with finding it.
 
 This repository presents a Lean 4 proof of the upper bound for independent review. The [Leaps in Bounds entry](https://leapsinbounds.org/constants/zarankiewicz-15-4/) listed 145–147 on 27 December 2026. The proposed improvement is **147 to 145**.
 
@@ -50,4 +50,6 @@ python3 -B verify.py replay
 
 Lean’s default kernel accepted the complete equality and the extended proof with both Leaps in Bounds statements. Nanoda checked the general conversion and propagation rules. Neither full export has a completed Nanoda verdict. [Recorded checks and limitations](docs/RESULTS.md) distinguish the three exports.
 
-The project organizer selected the question and directed verification. Generative AI developed the arguments, wrote the Lean proofs and checking programs, ran computations and prepared these documents. The proof uses the [14 × 14 result of Moshe Barak and collaborators](https://doi.org/10.5281/zenodo.25423323) and pinetail-a’s construction. [Sources and license notices](docs/VERIFICATION.md#provenance) are included. The project makes no claim of priority, peer review or acceptance by Leaps in Bounds.
+The project organizer selected the question and directed verification. Generative AI developed the arguments, wrote the Lean proofs and checking programs, ran computations and prepared these documents. The proof uses the [14 × 14 result of Moshe Barak and collaborators](https://doi.org/10.5281/zenodo.25423323) and the lower-bound matrix submitted by pinetail-a. The project makes no claim of priority, peer review or acceptance by Leaps in Bounds.
+
+[Sources and pinned revisions](docs/VERIFICATION.md#provenance) · [Research credits and third-party notices](THIRD_PARTY_NOTICES.md)
