@@ -9,6 +9,10 @@ This file accompanies the Lean 4 proof of the 15 × 15 Zarankiewicz bound and it
 - **The previous 15 × 15 upper bound of 147.** Barak derived it by deletion from the order-14 result. See [the certificate submission](https://github.com/daniel-munro/leaps-in-bounds/pull/696) and the [history of the bounds](https://leapsinbounds.org/constants/zarankiewicz-15-4/).
 - **This project.** The proposed contribution is a Lean proof that every 15 × 15 binary matrix with at least 146 ones contains an all-ones 4 × 4 submatrix. The organizer selected the question and directed verification. Generative AI developed the arguments, wrote the Lean proofs and checks, ran computations and drafted the documentation. The proof is offered for independent review. No endorsement, priority or acceptance by a registry is claimed.
 
+## Reporting missing or incorrect credits
+
+If a source is missing or credited incorrectly, please open an issue in this repository. Include the relevant file path and, if available, a link or citation to the original source.
+
 ## Leaps in Bounds · MIT
 
 Daniel Munro and Leaps in Bounds contributors, [*Leaps in Bounds: progress on mathematical constants*](https://doi.org/10.5281/zenodo.25587743). [Pinned revision](https://github.com/daniel-munro/leaps-in-bounds/tree/fc842d169def986ba9802315521ddcd3bfbd10c3).
