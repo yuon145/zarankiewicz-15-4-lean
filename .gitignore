@@ -1,0 +1,29 @@
+# Data produced by the local verifier or build
+/lean/proof/Board15.ndjson
+/lean/proof/.restore-*
+/lean/work/
+/lean/prefix/
+/lean/board-check/
+.lake/
+*.olean
+*.ilean
+__pycache__/
+*.pyc
+
+# Local data
+*.zip
+.env
+.env.*
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Retain all verification inputs, even with a global ignore rule
+!/lean/proof/
+!/lean/proof/*.xz
+!/lean/ten/*.cert
+!/lean/ten/*.txt
+!/lean/official/*.txt
+!/lean/INPUTS.txt

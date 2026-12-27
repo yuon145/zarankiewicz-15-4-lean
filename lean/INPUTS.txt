@@ -1,0 +1,15 @@
+Input archive SHA-256
+8e967fa46a3fadd2eb2aae68a7e6ebb475a1eb4d6c0b3befe99bd8721248e9b6  Phase 10 original ZIP
+8f2b866a4d1f35558a639375b58354c8fc5bd774324d1efd44649b4fe5545e27  Exact15.ndjson (original and clean re-export)
+Lean 4.36.0 x86_64 Linux 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
+lean4export 3.1.0, file format 3.1.0
+Local checker executable SHA-256 (executables not redistributed)
+8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5  leanexport
+8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8  nanoda_bin
+2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798  leanchecker
+Upstream snapshot fc842d169def986ba9802315521ddcd3bfbd10c3
+Mathlib v4.36.0 fc4f59e577feb1a4956671bc04ac18aaaf8cd842 (only for the optional bridge and corollaries)
+Extension exports and upstream checker SHA-256
+e2c9722af6d6d9c0a327edb82514589786ca130c41693d15649be9e6e597a462  Board15.ndjson
+fb3be0261f6e95dbc8c84a0a89d198b24d98184bad379a574b1470be09db315f  BoardRules.ndjson
+671b5b0594e0d254be960607d185eff8048f878e5aa616d1b549fec0649978dd  scripts/check_lean.lean (Leaps in Bounds)

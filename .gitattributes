@@ -1,2 +1,6 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Preserve exact bytes even when Git line-ending conversion is enabled.
+* -text
+*.lean linguist-language=Lean
+*.xz binary
+*.cert -diff
+*.svg text eol=lf

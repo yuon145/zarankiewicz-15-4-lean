@@ -1,0 +1,29 @@
+
+-- Local, targeted checks. Reuse the board's Cert.ofJson, check and disallowedAxioms.
+-- The separate Board15 export covers the complete dependency replay.
+def main (args : List String) : IO UInt32 := do
+  let [path] := args | throw <| IO.userError "expected the local two-claim JSON"
+  let json ← IO.ofExcept <| Json.parse (← IO.FS.readFile path)
+  let certs ← IO.ofExcept <| json.getArr? >>= (·.toList.mapM Cert.ofJson)
+  unless certs.length == 2 do throw <| IO.userError "expected two claims"
+  initSearchPath (← findSysroot)
+  let env ← importModules #[{module := `LeapsInBounds.Statements.Zarankiewicz}, {module := `Official10}] {}
+  for c in certs do
+    if let some err ← check env c then throw <| IO.userError err
+    let some (.thmInfo thm) := env.find? c.thm | throw <| IO.userError "missing"
+    let expected := mkAppN (mkConst c.statement) c.args.toArray
+    let eq := Kernel.isDefEqGuarded env {} thm.type expected
+    IO.println s!"{c.thm} module={c.proofModule} expected={c.statement} 15 4 145 syntactic={thm.type == expected} kernelDefEq={eq}"
+    unless eq do throw <| IO.userError "type mismatch"
+    for k in [144,146] do
+      let bad := { c with args := [mkNatLit 15, mkNatLit 4, mkNatLit k] }
+      unless (← check env bad).isSome do throw <| IO.userError "wrong numeral passed"
+      IO.println s!"expected rejection of type with numeral {k}"
+    let bad := { c with proofModule := `Exact15 }
+    unless (← check env bad).isSome do throw <| IO.userError "wrong module passed"
+    IO.println "expected rejection of incorrect module"
+  let disallowed := disallowedAxioms env (certs.map (·.thm))
+  for c in certs do
+    if (disallowed.get? c.thm).isSome then throw <| IO.userError "disallowed axiom"
+  IO.println "PASS upstream type and axiom functions, 2 positive and 6 negative controls"
+  return 0
